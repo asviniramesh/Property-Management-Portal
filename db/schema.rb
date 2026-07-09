@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_07_08_000013) do
+ActiveRecord::Schema[7.1].define(version: 2026_07_09_070346) do
   create_table "amenities", force: :cascade do |t|
     t.integer "unit_id", null: false
     t.string "name", null: false
@@ -129,12 +129,25 @@ ActiveRecord::Schema[7.1].define(version: 2026_07_08_000013) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "unit_categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "unit_types", force: :cascade do |t|
+    t.integer "unit_category_id", null: false
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["unit_category_id"], name: "index_unit_types_on_unit_category_id"
+  end
+
   create_table "units", force: :cascade do |t|
     t.integer "building_id", null: false
     t.integer "floor_id", null: false
     t.bigint "parent_id"
     t.string "name", null: false
-    t.string "unit_type"
     t.decimal "unit_price", precision: 10, scale: 2
     t.integer "capacity"
     t.decimal "booking_duration", precision: 8, scale: 2
@@ -142,8 +155,10 @@ ActiveRecord::Schema[7.1].define(version: 2026_07_08_000013) do
     t.boolean "is_bookable", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "unit_type_id", null: false
     t.index ["building_id"], name: "index_units_on_building_id"
     t.index ["floor_id"], name: "index_units_on_floor_id"
+    t.index ["unit_type_id"], name: "index_units_on_unit_type_id"
   end
 
   create_table "user_roles", force: :cascade do |t|
@@ -179,8 +194,10 @@ ActiveRecord::Schema[7.1].define(version: 2026_07_08_000013) do
   add_foreign_key "maintenance_schedules", "units"
   add_foreign_key "notifications", "bookings"
   add_foreign_key "notifications", "users"
+  add_foreign_key "unit_types", "unit_categories"
   add_foreign_key "units", "buildings"
   add_foreign_key "units", "floors"
+  add_foreign_key "units", "unit_types"
   add_foreign_key "units", "units", column: "parent_id"
   add_foreign_key "user_roles", "roles"
   add_foreign_key "user_roles", "users"

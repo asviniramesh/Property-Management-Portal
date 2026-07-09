@@ -5,7 +5,6 @@ class CreateUnits < ActiveRecord::Migration[7.1]
       t.references :floor, null: false, foreign_key: true
       t.bigint :parent_id
       t.string :name, null: false
-      t.string :unit_type
       t.decimal :unit_price, precision: 10, scale: 2
       t.integer :capacity
       t.decimal :booking_duration, precision: 8, scale: 2
